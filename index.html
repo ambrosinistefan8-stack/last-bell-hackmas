@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Bell · The 90-second opening check</title>
+<style>
+*{box-sizing:border-box}body{background:#e9e9df;font:17px/1.48 "Segoe UI",sans-serif;color:#122f36;margin:0}main{max-width:970px;width:92%;margin:auto;padding:1.2em 0}header,nav,.label,.result,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.6em}header,footer,.label{justify-content:space-between}header{border-bottom:2px solid #123c44;padding-bottom:14px}header strong{font-size:1.32em;font-weight:800;letter-spacing:-.04em}small,.tag,time{font-size:.82em;letter-spacing:.025em;font-weight:650}.tag{text-transform:uppercase;color:#48605f}h1{font:clamp(2.3em,5.5vw,3.6em)/1.05 Georgia,serif;margin:.45em 0 .21em;letter-spacing:-.045em}p{margin:.5em 0 1em}button{cursor:pointer;min-height:44px;padding:.65em .95em;font:inherit;font-size:.92em;background:none;border:solid 1px #587170;border-radius:.5em;color:inherit;font-weight:600}button[aria-pressed=true],button:hover{background:#0c4144;color:white}button:focus-visible,a:focus-visible{outline:3px solid #cc580c;outline-offset:3px}.result{background:#073638;color:white;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:1em;margin:1em 0;border-radius:14px;padding:20px}.result b{display:block;font-size:2em;line-height:1.25;color:#a1eed7}.result .warn{color:#ffd19a}.result small{color:#cae2dc}article{display:grid;grid-template-columns:1fr 1.07fr 1.3fr;gap:.65em;padding:14px 18px;border-bottom:1px solid #cfdbd4;align-items:center}article:nth-child(3){border:0}article strong{font-size:1.06em}article i{font-style:normal;color:#a54209;font-weight:700}article.ok i{color:#166547}article span{font-size:.94em}#items{border-radius:14px;background:#f9faf5;overflow:hidden}#action{border-left:6px solid #ce6f18;padding:.65em 1em;margin-top:16px;background:#fff5d8}#action b{display:block}footer{padding-top:16px;font-size:.87em;color:#38565b}a{color:#045c5e;font-weight:bold}details{padding:1em 0}summary{cursor:pointer;font-weight:bold}button[disabled]{opacity:.45;cursor:default}
+@media(max-width:580px){article{grid-template-columns:1fr;gap:.18em}.result{padding:13px;gap:8px}.result b{font-size:1.45em}.result small{font-size:.72em}body{font-size:16px}}
+</style>
+<main>
+<header><strong>◉ Last Bell</strong><span class="tag">Exhibit 04 · Release v2</span><small>Synthetic rehearsal</small></header>
+<h1>Three closed tickets. Ready?</h1>
+<p>Visitors are at the door. Check what the ticket counter missed before you open the installation.</p>
+<nav aria-label="Choose a rehearsal"><button data-id="stale">Old evidence</button><button data-id="reopened">New problem</button><button data-id="pull-request">Code only</button><button data-id="ready">Checks recorded</button></nav>
+<section aria-live="polite">
+<div class="result">
+<div><small>Closed entries</small><b id="closed"></b></div><div><small>Current checks</small><b id="checks"></b></div><div><small>Decision</small><b id="status"></b></div></div>
+<div id="items"></div><div id="action"><b id="next"></b><span id="reason"></span></div></section>
+<footer><small>Four local case replays · No network or account required</small><button id="after">Show the retested case →</button></footer>
+<details><summary>How does the check work?</summary>
+<p>Each gate needs a completed issue marked with that gate and the current release. An open issue for the same gate still blocks review. A pull request only shows that someone proposed a change. A ticket marked “not planned” does not count as completed.</p>
+<p>The Sprite reads a single public GitHub JSON snapshot through the Fly Sprites Custom API connector. It stops on missing access or an incomplete file. This rehearsal reads embedded fictional results. A completion label cannot establish that the underlying test passed. A person still needs to inspect the installation.</p>
+</details>
+<section style="border-top:1px solid #829a98;margin-top:24px;padding:16px 0">
+<strong>Recorded Sprite result · 28 December 2026</strong>
+<p>The connected run fetched the Old evidence case from GitHub. All three entries were closed but only one covered this release. The agent returned HOLD and selected captions for the next check.</p>
+<a href="receipt.json">Inspect receipt</a> · <a href="three-checks.json">Read test file</a> · <a href="Last-Bell.mp4">Watch local replay</a>
+</section></main><script>
+const cases=[{"key": "ready", "result": {"version": "release-v2", "status": "REVIEW", "next": "human sign-off", "checks": [{"check": "keyboard", "evidence": [[1, "completed"]], "excluded": [], "next": "Review evidence before release", "ok": true}, {"check": "captions", "evidence": [[2, "completed"]], "excluded": [], "next": "Review evidence before release", "ok": true}, {"check": "offline", "evidence": [[3, "completed"]], "excluded": [], "next": "Review evidence before release", "ok": true}]}, "total": 3, "closed": 3}, {"key": "stale", "result": {"version": "release-v2", "status": "HOLD", "next": "captions", "checks": [{"check": "keyboard", "evidence": [[1, "completed"]], "excluded": [], "next": "Review evidence before release", "ok": true}, {"check": "captions", "evidence": [], "excluded": [[2, "other version"]], "next": "Request a check for this version", "ok": false}, {"check": "offline", "evidence": [[3, "completion unconfirmed"]], "excluded": [], "next": "Resolve the flagged issues, then retest", "ok": false}]}, "total": 3, "closed": 3}, {"key": "reopened", "result": {"version": "release-v2", "status": "HOLD", "next": "keyboard", "checks": [{"check": "keyboard", "evidence": [[1, "completed"], [4, "unresolved"]], "excluded": [], "next": "Resolve the flagged issues, then retest", "ok": false}, {"check": "captions", "evidence": [[2, "completed"]], "excluded": [], "next": "Review evidence before release", "ok": true}, {"check": "offline", "evidence": [[3, "completed"]], "excluded": [], "next": "Review evidence before release", "ok": true}]}, "total": 4, "closed": 3}, {"key": "pull-request", "result": {"version": "release-v2", "status": "HOLD", "next": "captions", "checks": [{"check": "keyboard", "evidence": [[1, "completed"]], "excluded": [], "next": "Review evidence before release", "ok": true}, {"check": "captions", "evidence": [], "excluded": [[2, "pull request"]], "next": "Request a check for this version", "ok": false}, {"check": "offline", "evidence": [[3, "completed"]], "excluded": [], "next": "Review evidence before release", "ok": true}]}, "total": 3, "closed": 3}];
+const get=id=>document.getElementById(id);
+const names={keyboard:'Keyboard',captions:'Captions',offline:'Offline mode'};
+const meaning={'completed':'v2 · completed','other version':'wrong release','missing version':'version missing','pull request':'pull request only','completion unconfirmed':'not planned','unresolved':'open','verify scope':'check version','ambiguous labels':'ambiguous labels'};
+const follow={stale:['Check captions on version 2 first.','The caption record covers v1. The offline check was closed without being completed. Test both before asking for review.'],reopened:['Check the new keyboard report.','The earlier completion does not cancel an open report for the same release. Reproduce the issue on site.'], 'pull-request':['Check the captions on the installation.','A code proposal is not a caption test. Ask the exhibitor to verify the deployed version.'],ready:['Ask a person to inspect the exhibit.','Each gate has a matching record. A person must verify the evidence and decide whether to open.']};
+const buttons=[...document.querySelectorAll('nav button')];
+function draw(key){
+  const c=cases.find(x=>x.key===key), r=c.result;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.id)));
+  get('closed').textContent=c.closed+' / '+c.total;
+  get('checks').textContent=r.checks.filter(x=>x.ok).length+' / 3';
+  get('status').textContent=r.status;
+  get('status').className=get('checks').className=r.status==='HOLD'?'warn':'';
+  get('items').replaceChildren(...r.checks.map(check=>{
+    const el=document.createElement('article'); el.className=check.ok?'ok':'';
+    for(const [tag,str] of [['strong',names[check.check]],['i',check.ok?'✓ Recorded':'! Verify'],['span',[...check.evidence,...check.excluded].map(([id,status])=>'#'+id+' '+meaning[status]).join(' / ')||'No evidence']]){
+      const part=document.createElement(tag);part.textContent=str;el.append(part)
+    }
+    return el
+  }));
+  [get('next').textContent,get('reason').textContent]=follow[key];
+  get('after').textContent=key==='ready'?'Return to first case':'Show the retested case →';
+  get('after').onclick=()=>draw(key==='ready'?'stale':'ready');
+}
+buttons.forEach(b=>b.onclick=()=>draw(b.dataset.id));
+draw('stale');
+</script></html>

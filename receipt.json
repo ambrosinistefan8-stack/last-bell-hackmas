@@ -1,0 +1,53 @@
+{
+  "source": "GitHub Contents via Fly Sprites Custom API",
+  "synthetic": true,
+  "retrieved_at": "2026-12-28T21:25:34+01:00",
+  "file": "three-checks.json",
+  "git_blob": "4090caa25acb1c5984cbe4e86b491b21cdc0f184",
+  "method": "GET",
+  "records": 3,
+  "closed": 3,
+  "result": {
+    "version": "release-v2",
+    "status": "HOLD",
+    "next": "captions",
+    "checks": [
+      {
+        "check": "keyboard",
+        "evidence": [
+          [
+            1,
+            "completed"
+          ]
+        ],
+        "excluded": [],
+        "next": "Review evidence before release",
+        "ok": true
+      },
+      {
+        "check": "captions",
+        "evidence": [],
+        "excluded": [
+          [
+            2,
+            "other version"
+          ]
+        ],
+        "next": "Request a check for this version",
+        "ok": false
+      },
+      {
+        "check": "offline",
+        "evidence": [
+          [
+            3,
+            "completion unconfirmed"
+          ]
+        ],
+        "excluded": [],
+        "next": "Resolve the flagged issues, then retest",
+        "ok": false
+      }
+    ]
+  }
+}

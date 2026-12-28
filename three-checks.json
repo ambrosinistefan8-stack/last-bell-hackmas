@@ -1,0 +1,45 @@
+{
+  "schema": "last-bell/v1",
+  "synthetic": true,
+  "checks": [
+    {
+      "number": 1,
+      "state": "closed",
+      "state_reason": "completed",
+      "labels": [
+        {
+          "name": "release-v2"
+        },
+        {
+          "name": "keyboard"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "state": "closed",
+      "state_reason": "completed",
+      "labels": [
+        {
+          "name": "release-v1"
+        },
+        {
+          "name": "captions"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "state": "closed",
+      "state_reason": "not_planned",
+      "labels": [
+        {
+          "name": "release-v2"
+        },
+        {
+          "name": "offline"
+        }
+      ]
+    }
+  ]
+}
